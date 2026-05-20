@@ -1,0 +1,220 @@
+:root {
+    --bg-color: #0b0f19;
+    --text-color: #e2e8f0;
+    
+    /* Cores das Categorias */
+    --color-nonmetal: #4a90e2;
+    --color-noble: #9b59b6;
+    --color-alkali: #e74c3c;
+    --color-alkaline: #e67e22;
+    --color-metalloid: #2ecc71;
+    --color-halogen: #1abc9c;
+    --color-post-transition: #34495e;
+    --color-transition: #f1c40f;
+    
+    --card-bg: rgba(255, 255, 255, 0.03);
+    --card-border: rgba(255, 255, 255, 0.1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--bg-color);
+    background-image: 
+        radial-gradient(circle at 15% 50%, rgba(74, 144, 226, 0.08), transparent 25%),
+        radial-gradient(circle at 85% 30%, rgba(155, 89, 182, 0.08), transparent 25%);
+    color: var(--text-color);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2rem;
+}
+
+.app-container {
+    max-width: 1200px;
+    width: 100%;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 3rem;
+    animation: fadeInDown 0.8s ease-out;
+}
+
+.header h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #4a90e2, #9b59b6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 0.5rem;
+    letter-spacing: -1px;
+}
+
+.header p {
+    font-size: 1.1rem;
+    color: #94a3b8;
+    font-weight: 300;
+}
+
+.table-wrapper {
+    background: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 24px;
+    padding: 2.5rem;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    animation: fadeIn 1s ease-out 0.2s both;
+}
+
+.periodic-table {
+    display: grid;
+    grid-template-columns: repeat(18, 1fr);
+    grid-template-rows: repeat(7, 1fr);
+    gap: 8px;
+    margin-bottom: 3rem;
+}
+
+.element {
+    position: relative;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    padding: 0.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: var(--text-color);
+    aspect-ratio: 1 / 1;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    cursor: pointer;
+    overflow: hidden;
+}
+
+/* Bordas por Categoria */
+.element.nonmetal { border-top-color: var(--color-nonmetal); }
+.element.noble { border-top-color: var(--color-noble); }
+.element.alkali { border-top-color: var(--color-alkali); }
+.element.alkaline { border-top-color: var(--color-alkaline); }
+.element.metalloid { border-top-color: var(--color-metalloid); }
+.element.halogen { border-top-color: var(--color-halogen); }
+.element.post-transition { border-top-color: var(--color-post-transition); }
+.element.transition { border-top-color: var(--color-transition); }
+
+/* Efeitos de Hover */
+.element:hover {
+    transform: translateY(-5px) scale(1.1);
+    z-index: 10;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.element.nonmetal:hover { box-shadow: 0 0 20px rgba(74, 144, 226, 0.3); border-color: var(--color-nonmetal); }
+.element.noble:hover { box-shadow: 0 0 20px rgba(155, 89, 182, 0.3); border-color: var(--color-noble); }
+.element.alkali:hover { box-shadow: 0 0 20px rgba(231, 76, 60, 0.3); border-color: var(--color-alkali); }
+.element.alkaline:hover { box-shadow: 0 0 20px rgba(230, 126, 34, 0.3); border-color: var(--color-alkaline); }
+.element.metalloid:hover { box-shadow: 0 0 20px rgba(46, 204, 113, 0.3); border-color: var(--color-metalloid); }
+.element.halogen:hover { box-shadow: 0 0 20px rgba(26, 188, 156, 0.3); border-color: var(--color-halogen); }
+.element.post-transition:hover { box-shadow: 0 0 20px rgba(52, 73, 94, 0.3); border-color: var(--color-post-transition); }
+.element.transition:hover { box-shadow: 0 0 20px rgba(241, 196, 15, 0.3); border-color: var(--color-transition); }
+
+.element .number {
+    position: absolute;
+    top: 4px;
+    left: 6px;
+    font-size: 0.65rem;
+    opacity: 0.7;
+    font-weight: 300;
+}
+
+.element .symbol {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin: 4px 0;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+.element .name {
+    font-size: 0.6rem;
+    opacity: 0.8;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 90%;
+    text-align: center;
+}
+
+/* Legenda */
+.legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+    color: #94a3b8;
+}
+
+.color-box {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+}
+
+.color-box.nonmetal { background: var(--color-nonmetal); }
+.color-box.noble { background: var(--color-noble); }
+.color-box.alkali { background: var(--color-alkali); }
+.color-box.alkaline { background: var(--color-alkaline); }
+.color-box.metalloid { background: var(--color-metalloid); }
+.color-box.halogen { background: var(--color-halogen); }
+.color-box.post-transition { background: var(--color-post-transition); }
+.color-box.transition { background: var(--color-transition); }
+
+/* Animações */
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Responsividade para telas menores */
+@media (max-width: 1024px) {
+    .periodic-table { gap: 4px; }
+    .element .symbol { font-size: 1.2rem; }
+    .element .name { font-size: 0.5rem; }
+}
+
+@media (max-width: 768px) {
+    .periodic-table {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .element {
+        width: 60px;
+        height: 60px;
+        grid-area: auto !important; /* Desativa o grid no celular */
+    }
+    .element .name { display: none; } /* Esconde o nome em telas muito pequenas */
+}
